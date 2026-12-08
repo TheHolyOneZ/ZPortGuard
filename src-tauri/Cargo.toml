@@ -1,6 +1,6 @@
 [package]
 name = "zportguard"
-version = "1.2.0"
+version = "1.2.1"
 description = "Port conflict detector and auto-fixer for developers"
 authors = []
 edition = "2021"

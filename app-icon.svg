@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ZPortGuard">
+  <rect width="1024" height="1024" rx="232" fill="#0d1213"/>
+  <g stroke="#4f5c5f" stroke-width="7" stroke-linejoin="round">
+    <path d="M232 135l100 58v115l-100 58l-100-58v-115z" fill="#a9b6b8"/>
+    <path d="M791.5 656.5l100 58v115l-100 58l-100-58v-115z" fill="#a9b6b8"/>
+    <circle cx="232" cy="250.5" r="73" fill="#090d0e"/>
+    <circle cx="791.5" cy="772.5" r="73" fill="#090d0e"/>
+  </g>
+  <path d="M232 205H755a12 12 0 0 1 12 12V302L407 727H791.5a45.5 45.5 0 0 1 0 91H268a12 12 0 0 1-12-12V721L616 296H232a45.5 45.5 0 0 1 0-91z" fill="#36c5d6"/>
+</svg>

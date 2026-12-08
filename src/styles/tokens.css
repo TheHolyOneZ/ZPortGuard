@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --animate-*: initial;
+  --ease-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --blur-*: initial;
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-line-1: var(--line-1);
+  --color-line-2: var(--line-2);
+  --color-line-3: var(--line-3);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-lamp: var(--lamp);
+  --color-lamp-text: var(--lamp-text);
+  --color-lamp-soft: var(--lamp-soft);
+  --color-owned: var(--owned);
+  --color-owned-text: var(--owned-text);
+  --color-owned-soft: var(--owned-soft);
+  --color-allowed: var(--allowed);
+  --color-allowed-soft: var(--allowed-soft);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: "Mona Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Azeret Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+
+  --text-11: 11px;
+  --text-11--line-height: 15px;
+  --text-12: 12px;
+  --text-12--line-height: 17px;
+  --text-13: 13px;
+  --text-13--line-height: 19px;
+  --text-15: 15px;
+  --text-15--line-height: 21px;
+  --text-17: 17px;
+  --text-17--line-height: 23px;
+  --text-22: 22px;
+  --text-22--line-height: 27px;
+  --text-30: 30px;
+  --text-30--line-height: 34px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-pop: var(--pop-shadow);
+  --shadow-dialog: var(--dialog-shadow);
+  --shadow-ring: inset 0 0 0 1px var(--line-2);
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.3, 0, 0, 1);
+  --ease-out: cubic-bezier(0.25, 0.8, 0.4, 1);
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.45;
+  --tracking-tight: -0.012em;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0d1213;
+  --panel: #131a1c;
+  --raised: #1b2427;
+  --sunken: #090d0e;
+  --line-1: rgb(165 205 210 / 0.08);
+  --line-2: rgb(165 205 210 / 0.14);
+  --line-3: rgb(165 205 210 / 0.24);
+  --fg: #e4ebeb;
+  --fg-2: #a9b6b8;
+  --fg-3: #7f8d90;
+  --fg-4: #4f5c5f;
+  --hover: rgb(190 225 230 / 0.05);
+  --press: rgb(190 225 230 / 0.09);
+  --accent: #36c5d6;
+  --accent-ink: #04161a;
+  --accent-text: #5fd6e4;
+  --lamp: #ff9b54;
+  --lamp-text: #ffb27e;
+  --owned: #6fd3a0;
+  --owned-text: #8fe0b6;
+  --allowed: #9eb6d0;
+  --danger: #ff6b6b;
+  --danger-text: #ff8f8f;
+  --pop-shadow: 0 0 0 1px var(--line-2), 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 32px -12px rgb(0 0 0 / 0.65);
+  --dialog-shadow: 0 0 0 1px var(--line-2), 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 70px -24px rgb(0 0 0 / 0.8);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #e7ecec;
+  --panel: #f6f8f8;
+  --raised: #ffffff;
+  --sunken: #dde4e4;
+  --line-1: rgb(20 55 60 / 0.09);
+  --line-2: rgb(20 55 60 / 0.16);
+  --line-3: rgb(20 55 60 / 0.28);
+  --fg: #0f1a1c;
+  --fg-2: #3c4b4e;
+  --fg-3: #56676a;
+  --fg-4: #93a2a4;
+  --hover: rgb(20 55 60 / 0.05);
+  --press: rgb(20 55 60 / 0.09);
+  --accent: #1fb3c4;
+  --accent-ink: #021417;
+  --accent-text: #0a6e7a;
+  --lamp: #e0681c;
+  --lamp-text: #a84a0c;
+  --owned: #23955e;
+  --owned-text: #17734a;
+  --allowed: #3f6489;
+  --danger: #cf3434;
+  --danger-text: #b32424;
+  --pop-shadow: 0 0 0 1px var(--line-2), 0 12px 28px -14px rgb(20 40 45 / 0.35);
+  --dialog-shadow: 0 0 0 1px var(--line-2), 0 26px 60px -24px rgb(20 40 45 / 0.45);
+}
+
+:root {
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+  --accent-line: color-mix(in oklab, var(--accent) 48%, transparent);
+  --lamp-soft: color-mix(in oklab, var(--lamp) 14%, transparent);
+  --owned-soft: color-mix(in oklab, var(--owned) 13%, transparent);
+  --allowed-soft: color-mix(in oklab, var(--allowed) 13%, transparent);
+  --danger-soft: color-mix(in oklab, var(--danger) 12%, transparent);
+
+  --dur-1: 90ms;
+  --dur-2: 160ms;
+  --dur-3: 240ms;
+  --dur-4: 420ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.3, 0, 0, 1);
+
+  --titlebar-h: 40px;
+  --rail-w: 56px;
+  --detail-w: 328px;
+}
+
+@media (max-width: 980px) {
+  :root {
+    --detail-w: 288px;
+  }
+}

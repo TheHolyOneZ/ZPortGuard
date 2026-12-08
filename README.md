@@ -1,116 +1,151 @@
-<div align="center">
+<p align="center">
+  <img src="public/icon.png" alt="ZPortGuard" width="96" height="96">
+</p>
 
-<img src="src-tauri/icons/128x128.png" width="96" alt="ZPortGuard icon" />
+<h1 align="center">ZPortGuard</h1>
 
-# ZPortGuard
+<p align="center">
+  See which process holds each of your dev ports, and free a port safely when the wrong one is sitting on it.
+</p>
 
-**Port conflict detector and auto-fixer for developers**
+<p align="center">
+  Linux, Windows and macOS &nbsp;|&nbsp; GPL-3.0 &nbsp;|&nbsp; no server, no telemetry
+</p>
 
-[![Version](https://img.shields.io/badge/version-1.2.0-7c3aed?style=flat-square)](https://github.com/TheHolyOneZ/ZPortGuard/releases)
-[![License](https://img.shields.io/badge/license-GPL--3.0-22c55e?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-0ea5e9?style=flat-square)](#download)
-[![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%20v2-fbbf24?style=flat-square)](https://v2.tauri.app/)
+<p align="center">
+  <a href="https://zsync.eu/zportguard">Website</a> &nbsp;·&nbsp;
+  <a href="#what-it-is">What it is</a> &nbsp;·&nbsp;
+  <a href="#a-look-around">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#what-it-does">Features</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#command-line">Command line</a> &nbsp;·&nbsp;
+  <a href="#building-it-yourself">Build it yourself</a>
+</p>
 
-[**Download**](https://zsync.eu/zportguard) · [Releases](https://github.com/TheHolyOneZ/ZPortGuard/releases) · [Issues](https://github.com/TheHolyOneZ/ZPortGuard/issues)
+<p align="center">
+  <img src="screenshots/ports-dark.png" alt="The ports board: each watched port as a jack with a cable to the process holding it, and a detail pane for the selected port" width="920">
+</p>
 
-</div>
+## What it is
 
----
+`EADDRINUSE` again, and somewhere an old dev server, a test runner or someone else's container is sitting on the port you need. ZPortGuard sits in your tray and watches the ports you give it. Each one is shown as a jack on a board, with a cable to the process holding it: its name, its PID and the folder it was started in.
 
-> [!IMPORTANT]
-> ZPortGuard requires permission to read active network connections and send signals to processes. On Linux this means running as a user with sufficient privileges (or granting the binary `CAP_NET_ADMIN` if needed). On macOS you will be prompted on first launch. On Windows run as a standard user — no elevation required for scan, elevation only needed for killing system-owned processes.
+Tell it where your project lives, and your own dev server counts as **yours**. It is never reported and never stopped. Anything else on the port is **taken**. Depending on the profile, ZPortGuard only shows you, asks first, or frees the port on its own.
 
----
+Stopping a process is done carefully. On Linux and macOS it is asked to close and only forced after about a second and a half. The PID you saw is checked again right before, so a different process that took the port in the meantime is never hit. System and desktop services, ZPortGuard itself, databases and other users' processes are never stopped. The last two can be allowed in Settings.
+
+Everything runs on your computer. There is no account, no server and nothing is sent anywhere.
+
+## A look around
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/pull.png" alt="The dialog that asks before a process is pulled off a port" width="100%"></td>
+    <td width="50%"><img src="screenshots/ask-first.png" alt="A card in the corner asking whether to pull a process" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Pull, with the facts first.</b> The dialog names the process, its PID, the folder it runs in and the program, before anything is stopped.</td>
+    <td valign="top"><b>Ask first.</b> When a profile is set to Ask first, a card appears once per conflict. Leave it, or pull it.</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/rules.png" alt="The whitelist and blacklist of the active profile" width="100%"></td>
+    <td><img src="screenshots/activity.png" alt="The activity log with taken, pulled and protected events" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Rules per profile.</b> Match by name, by pattern like <code>python*</code> or by the full program path, on any port or one port.</td>
+    <td valign="top"><b>Activity.</b> Every conflict, pull and refusal, stored on your computer and kept across restarts.</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/profiles.png" alt="Profiles, each with its own ports and mode" width="100%"></td>
+    <td><img src="screenshots/palette.png" alt="The command palette opened with Ctrl K" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Profiles.</b> One per project or client, each with its own ports, mode and rules. Switch from the title bar or the tray.</td>
+    <td valign="top"><b>Ctrl K.</b> Jump to a port, switch a profile, pause watching or change the mode without leaving the keyboard.</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/ports-light.png" alt="The ports board in the light theme" width="100%"></td>
+    <td><img src="screenshots/settings.png" alt="Settings with startup, scan interval, safety and theme" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Light or dark.</b> Or follow your desktop.</td>
+    <td valign="top"><b>Settings.</b> Launch at login, how often to check, the two safety switches and the theme.</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="screenshots/tray.png" alt="The tray quick view with every watched port and the mode switch" width="300">
+  <br>
+  <sub>The tray quick view: every watched port at a glance, and the mode for the active profile.</sub>
+</p>
 
 ## What it does
 
-ZPortGuard sits in your system tray and watches every port your dev servers touch. The moment another process steals one, it either kills the offender automatically or surfaces a confirmation dialog — your call, per profile. No more `EADDRINUSE` at 2 AM.
-
-```
-Port 3000 → stolen by node (pid 18842) → auto-killed in <1 tick  ✓
-Port 5173 → stolen by python3 (pid 9041) → confirmation dialog   ✓
-Port 8080 → on whitelist → ignored                                ✓
-```
-
----
-
-## Features
-
-| Feature | Detail |
+| | |
 |---|---|
-| **Per-profile contexts** | Work · Testing · Side Project — each owns its port set, Auto-Fix rules, whitelist, and blacklist |
-| **Auto-Fix** | Kill conflicting processes automatically; toggle per profile from the tray without opening the window |
-| **Whitelist / Blacklist** | Exact name, glob, or full path — whitelist protects, blacklist bypasses confirmation entirely |
-| **Live polling** | 500 ms – 5 s scan interval; changes apply without restart |
-| **Activity log** | Every conflict, auto-kill, and dismissal persisted to SQLite with protocol + profile context |
-| **TCP / UDP / Both** | Per-port protocol configuration |
-| **Tray icon** | Glass popover shows live port status; toggle Auto-Fix without touching the main window |
-| **Debug suite** | Built-in test harness for spawning mock port holders, validating rules, and benchmarking intervals |
+| **Yours or taken** | Per port, a project folder or a process name decides what is yours. Without one, every holder counts as taken |
+| **Three modes per profile** | Watch only, Ask first (a card asks before anything is stopped) or Auto-Fix (frees the port without asking) |
+| **Careful stopping** | Asks the process to close, then forces it (on Windows it is ended directly). Never stops PID 0 or 1, ZPortGuard or the program that started it, kernel threads, or system and desktop services. Databases and other users' processes only when you allow it |
+| **The right PID** | A pull is refused if a different process holds the port by the time you confirm |
+| **Profiles** | Each profile has its own ports, mode and rules |
+| **Whitelist and blacklist** | By process name (any case), by pattern or by full program path, optionally on one port. Blacklist rules that would match every process are refused |
+| **One alert per conflict** | One notification and one log entry when a conflict starts, not one every scan |
+| **Activity log** | Taken, pulled, left alone and protected events in SQLite on your computer |
+| **TCP, UDP or both** | Per port. TCP counts listening sockets only. A port held by a process ZPortGuard cannot read shows as hidden |
+| **Tray** | Closing the window keeps watching. The quick view opens with a left click where the desktop supports it, or from Quick view in the tray menu |
+| **Keyboard** | Ctrl K searches ports and commands, N adds a port, Ctrl 1 to 5 switch pages |
 
----
+## Install
 
-## Tech stack
+Installers for every platform are on [zsync.eu/zportguard](https://zsync.eu/zportguard) and on the [releases page](https://github.com/TheHolyOneZ/ZPortGuard/releases).
 
-| Layer | Technology |
-|---|---|
-| Desktop framework | [Tauri v2](https://v2.tauri.app/) |
-| Frontend | React 19 + TypeScript 5 + Vite 7 |
-| Styling | Tailwind CSS v4 |
-| State | Zustand |
-| Backend | Rust — tokio, serde_json, netstat2, sysinfo |
-| Storage | SQLite via tauri-plugin-sql |
-| Charts | Recharts |
-
-> [!NOTE]
-> The Rust backend handles all port scanning and process management natively — no shell-out to `lsof`, `ss`, or `netstat`. netstat2 reads `/proc/net/tcp` directly for sub-millisecond scans.
-
----
-
-## Download
-
-Pre-built binaries are available on [zsync.eu/zportguard](https://zsync.eu/zportguard).
-
-| OS | Format | Notes |
+| OS | File | Notes |
 |---|---|---|
-| **Linux** | `.AppImage` | Portable, no install required |
-| **Linux** | `.deb` | Debian · Ubuntu · Mint |
-| **Linux** | `.rpm` | Fedora · RHEL · openSUSE |
-| **macOS** | `.dmg (aarch64)` | Apple Silicon — M1 / M2 / M3 / M4 |
-| **macOS** | `.dmg (x64)` | Intel — pre-2020 Macs |
-| **Windows** | `.exe (NSIS)` | Recommended — standard installer |
-| **Windows** | `.msi` | Enterprise / GPO deployment |
+| **Linux** | `.AppImage` | Runs anywhere after `chmod +x` |
+| **Linux** | `.deb` | Debian, Ubuntu, Mint |
+| **Linux** | `.rpm` | Fedora, RHEL, openSUSE |
+| **macOS** | `.dmg (aarch64)` | Apple silicon |
+| **macOS** | `.dmg (x64)` | Intel Macs |
+| **Windows** | `.exe` | Setup |
+| **Windows** | `.msi` | For managed installs |
 
----
+The builds are not signed, so each system warns the first time. Each release lists a SHA-256 checksum for every file.
 
-## Development
+> [!IMPORTANT]
+> Seeing which process holds a port works as a normal user and needs no extra capabilities. ZPortGuard only stops processes that run as your own user. Processes of other users or of root are left alone unless you turn on **Pull other users' processes** in Settings, and even then the system only allows it if ZPortGuard itself has the rights, for example when it runs as root or as Administrator.
 
-### Prerequisites
+## Command line
 
-- [Rust](https://rustup.rs/) (stable toolchain)
-- [Node.js](https://nodejs.org/) ≥ 18
-- [pnpm](https://pnpm.io/)
-- Linux (primary target; tested on Arch-based distros with LTS kernel)
+The same program works from a terminal:
 
-> [!TIP]
-> First-time Tauri setup? Run `cargo install tauri-cli` once, then proceed below.
+| Command | What it does |
+|---|---|
+| `zportguard status` | Lists every listening TCP port and bound UDP port, with PID, process and path |
+| `zportguard kill 3000` | Stops what holds port 3000, with the same safety checks and the active profile's whitelist |
+| `zportguard watch 4000` | Adds port 4000 to the port list and to the active profile |
 
-### Run in dev mode
+A running app picks up a port added with `watch` on its next check.
+
+## Building it yourself
+
+You need [Rust](https://rustup.rs/) (stable), [Node.js](https://nodejs.org/) 18 or newer, [pnpm](https://pnpm.io/) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
 
 ```bash
 pnpm install
 pnpm tauri dev
 ```
 
-### Build a release bundle
+```bash
+cd src-tauri && cargo test
+```
 
 ```bash
 pnpm tauri build
-# outputs: src-tauri/target/release/bundle/{deb,rpm,appimage}/
 ```
 
-Native build after a prior successful compile takes ~30–60 s.
+The last one writes a `.deb` and an `.rpm` to `src-tauri/target/release/bundle/`. Add `--bundles appimage` for an AppImage. The published installers for every platform come from the release workflow on GitHub.
 
----
+Built with [Tauri 2](https://v2.tauri.app/), React 19, TypeScript, Tailwind CSS 4, Zustand and GSAP on the front, Rust with netstat2 and sysinfo underneath, and SQLite for the activity log. Port scanning and stopping happen in Rust without calling `lsof`, `ss` or `netstat`.
 
 ## Creator
 
@@ -123,16 +158,12 @@ Native build after a prior successful compile takes ~30–60 s.
 
 **TheHolyOneZ**
 
-[![GitHub](https://img.shields.io/badge/GitHub-theholyonez-181717?style=flat-square&logo=github)](https://github.com/theholyonez)
-[![Project](https://img.shields.io/badge/ZPortGuard-TheHolyOneZ%2FZPortGuard-7c3aed?style=flat-square&logo=github)](https://github.com/TheHolyOneZ/ZPortGuard)
-[![Website](https://img.shields.io/badge/Website-zsync.eu-0ea5e9?style=flat-square)](https://zsync.eu/zportguard)
+[GitHub](https://github.com/theholyonez) &nbsp;·&nbsp; [zsync.eu](https://zsync.eu)
 
 </td>
 </tr>
 </table>
 
----
-
 ## License
 
-Distributed under the **GPL-3.0** license. See [`LICENSE`](LICENSE) for the full text.
+GPL-3.0. See [`LICENSE`](LICENSE).

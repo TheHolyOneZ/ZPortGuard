@@ -1,10 +1,15 @@
-export const defaultAccent = "#7C3AED";
+import { useEffect } from "react";
+import { Theme } from "./api";
 
-export function applyAccentColor(hex: string) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-
-  document.documentElement.style.setProperty("--accent-hex", hex);
-  document.documentElement.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+export function useTheme(theme: Theme | undefined) {
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const resolved = !theme || theme === "system" ? (media.matches ? "light" : "dark") : theme;
+      document.documentElement.dataset.theme = resolved;
+    };
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [theme]);
 }
