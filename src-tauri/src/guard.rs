@@ -414,12 +414,13 @@ mod tests {
             .arg("30")
             .spawn()
             .unwrap();
-        let out = kill_guarded(child.id(), false, false).unwrap();
-        assert_eq!(out.pid, child.id());
+        let pid = child.id();
+        let reaper = std::thread::spawn(move || child.wait().unwrap());
+        let out = kill_guarded(pid, false, false).unwrap();
+        assert_eq!(out.pid, pid);
         if cfg!(target_os = "linux") {
             assert!(!out.forced);
         }
-        let status = child.wait().unwrap();
-        assert!(!status.success());
+        assert!(!reaper.join().unwrap().success());
     }
 }
